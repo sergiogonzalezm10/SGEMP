@@ -1,0 +1,34 @@
+@model List<Ejercicio3Unidad7.Models.Entities.clsPersona>
+
+@{
+    ViewData["Title"] = "Listado de personas";
+}
+
+<h1>Listado de personas</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>NOMBRE</th>
+            <th>APELLIDOS</th>
+            <th>EDAD</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var persona in Model)
+        {
+            <tr>
+                <td>@persona.Nombre</td>
+                <td>@persona.Apellidos</td>
+                <td>@persona.Edad</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<p>
+    <a asp-controller="Home" asp-action="TerceraPersona">Ver la tercera persona</a>
+</p>
+<p>
+    <a asp-controller="Home" asp-action="Index">Volver a Index</a>
+</p>

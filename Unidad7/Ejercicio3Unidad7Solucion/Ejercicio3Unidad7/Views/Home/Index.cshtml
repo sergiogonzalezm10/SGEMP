@@ -1,0 +1,11 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div style="text-align: center; margin-top: 3rem;">
+    <h1 class="display-4">Bienvenido</h1>
+    <p><i>Hoy es @ViewBag.Fecha.</i></p>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <p><a asp-controller="Home" asp-action="ListadoPersonas">Ver listado de personas</a></p>
+    <p><a asp-controller="Home" asp-action="TerceraPersona">Ver la tercera persona</a></p>
+</div>

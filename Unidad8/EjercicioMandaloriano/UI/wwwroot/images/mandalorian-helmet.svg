@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" role="img" aria-labelledby="title desc">
+  <title id="title">Casco mandaloriano</title>
+  <desc id="desc">Icono de un casco mandaloriano metálico</desc>
+  <defs>
+	<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+	  <stop offset="0" stop-color="#aebabc"/>
+	  <stop offset=".28" stop-color="#536166"/>
+	  <stop offset=".54" stop-color="#263339"/>
+	  <stop offset="1" stop-color="#11191d"/>
+	</linearGradient>
+	<linearGradient id="visor" x1="0" y1="0" x2="1" y2="0">
+	  <stop offset="0" stop-color="#020506"/>
+	  <stop offset=".5" stop-color="#12191c"/>
+	  <stop offset="1" stop-color="#000203"/>
+	</linearGradient>
+	<filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+	  <feGaussianBlur stdDeviation="5" result="blur"/>
+	  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+	</filter>
+  </defs>
+  <path d="M38 129V76C38 38 68 18 110 18s72 20 72 58v53c0 12-10 21-22 21H60c-12 0-22-9-22-21Z" fill="url(#metal)" stroke="#b9c3c4" stroke-width="3"/>
+  <path d="M103 20 86 147h34l18-127c-8-2-17-3-25-3Z" fill="#d5dddd" opacity=".15"/>
+  <path d="M58 91 103 83v11l-45 8Z" fill="url(#visor)"/>
+  <path d="m162 91-45-8v11l45 8Z" fill="url(#visor)"/>
+  <path d="M61 151h98" stroke="#e57e38" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+</svg>

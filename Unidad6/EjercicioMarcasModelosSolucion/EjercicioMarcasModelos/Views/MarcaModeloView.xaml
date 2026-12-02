@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:EjercicioMarcasModelos.ViewModels"
+             x:Class="EjercicioMarcasModelos.MarcaModeloView"
+              x:DataType="viewModels:MarcaModeloViewModel"
+              Title="Catálogo de automoción"
+              BackgroundColor="#F4F3EE">
+    <ScrollView>
+        <VerticalStackLayout Padding="42,24,42,28" Spacing="0">
+            <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,24">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="CATÁLOGO  ·  AUTOMOCIÓN" TextColor="#B85738" FontSize="11" FontAttributes="Bold" CharacterSpacing="1.5" />
+                    <Label Text="Encuentra tu próximo coche." TextColor="#183A35" FontSize="30" FontAttributes="Bold" />
+                    <Label Text="Explora marcas, compara modelos y consulta sus dimensiones." TextColor="#78847E" FontSize="14" />
+                </VerticalStackLayout>
+                <Label Grid.Column="1" Text="8 MODELOS" TextColor="#6E7A74" FontSize="11" FontAttributes="Bold" VerticalOptions="Start" />
+            </Grid>
+            <BoxView HeightRequest="1" Color="#D8D9D2" Margin="0,0,0,25" />
+
+            <Label Text="01  ️ Elige una marca" TextColor="#183A35" FontSize="16" FontAttributes="Bold" Margin="0,0,0,12" />
+            <Label Text="MARCA" TextColor="#7B8780" FontSize="10" FontAttributes="Bold" CharacterSpacing="1" />
+            <Border BackgroundColor="White" Stroke="#D9DDD7" StrokeThickness="1" Padding="12,0" Margin="0,5,0,26">
+                <Border.StrokeShape><RoundRectangle CornerRadius="4" /></Border.StrokeShape>
+                <Picker Title="Selecciona una marca"
+                        TitleColor="#89938D"
+                        TextColor="#183A35"
+                        FontAttributes="Bold"
+                        ItemsSource="{Binding listadoMarcas}"
+                        SelectedItem="{Binding MarcaSeleccionada, Mode=TwoWay}" />
+            </Border>
+
+            <Grid ColumnDefinitions="280,*" ColumnSpacing="28">
+                <VerticalStackLayout Grid.Column="0" Spacing="0">
+                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,12">
+                        <Label Text="02  ️ Modelos" TextColor="#183A35" FontSize="16" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="{Binding listadoModelosPorMarca.Length, StringFormat='{0} disponibles'}" TextColor="#89938D" FontSize="11" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="MODELO" TextColor="#7B8780" FontSize="10" FontAttributes="Bold" CharacterSpacing="1" />
+                    <Border BackgroundColor="White" Stroke="#D9DDD7" StrokeThickness="1" Padding="12,0" Margin="0,5,0,0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="4" /></Border.StrokeShape>
+                        <Picker Title="Selecciona un modelo"
+                                TitleColor="#89938D"
+                                TextColor="#183A35"
+                                FontAttributes="Bold"
+                                ItemsSource="{Binding listadoModelosPorMarca}"
+                                SelectedItem="{Binding ModeloSeleccionado, Mode=TwoWay}" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="10">
+                    <Label Text="03  ️ Ficha del modelo" TextColor="#183A35" FontSize="16" FontAttributes="Bold" />
+                    <Border BackgroundColor="White" Stroke="#D9DDD7" StrokeThickness="1" Padding="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="4" /></Border.StrokeShape>
+                        <VerticalStackLayout Spacing="0">
+                            <Border BackgroundColor="#E5E9E2" Padding="0" StrokeThickness="0" HeightRequest="220">
+                                <Image Source="{Binding ModeloSeleccionado.FotoSource}"
+                                       Aspect="AspectFill"
+                                       SemanticProperties.Description="Imagen del modelo seleccionado" />
+                            </Border>
+                            <VerticalStackLayout Padding="16" Spacing="10">
+                                <Label Text="MODELO SELECCIONADO" TextColor="#B85738" FontSize="10" FontAttributes="Bold" CharacterSpacing="1.2" />
+                                <Label Text="{Binding ModeloSeleccionado.NombreModelo}" TextColor="#183A35" FontSize="24" FontAttributes="Bold" />
+                                <BoxView HeightRequest="1" Color="#E1E3DD" />
+                                <Grid ColumnDefinitions="*,*" ColumnSpacing="18">
+                                    <VerticalStackLayout Spacing="3">
+                                        <Label Text="ALTURA" TextColor="#859089" FontSize="10" FontAttributes="Bold" />
+                                        <Label Text="{Binding ModeloSeleccionado.Alto, StringFormat='{0} mm'}" TextColor="#29483F" FontSize="17" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                        <Label Text="ANCHURA" TextColor="#859089" FontSize="10" FontAttributes="Bold" />
+                                        <Label Text="{Binding ModeloSeleccionado.Ancho, StringFormat='{0} mm'}" TextColor="#29483F" FontSize="17" FontAttributes="Bold" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto" Margin="0,10,0,0">
+                                    <Label Text="REFERENCIA" TextColor="#859089" FontSize="10" FontAttributes="Bold" />
+                                    <Label Grid.Column="1" Text="{Binding ModeloSeleccionado.IdModelo, StringFormat='MOD-{0:000}'}" TextColor="#53665E" FontSize="11" FontAttributes="Bold" />
+                                </Grid>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+            </Grid>
+            <Label Text="SELECCIÓN DE MARCAS Y MODELOS  ·  CATÁLOGO 2026" TextColor="#8B958F" FontSize="9" FontAttributes="Bold" CharacterSpacing="1" Margin="0,30,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

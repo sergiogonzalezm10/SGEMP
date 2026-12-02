@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:EjercicioMarcasModelos.ViewModels"
+             x:Class="EjercicioMarcasModelos.MainPage"
+             Title="EjercicioMarcasModelos">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="18">
+            <Label Text="La vista de marcas y modelos está disponible desde el menú principal." />
+            <CollectionView ItemsSource="{Binding listadoMarcas}"
+                            SelectedItem="{Binding MarcaSeleccionada, Mode=TwoWay}"
+                            SelectionMode="Single" HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="12,8" Margin="0,2" Stroke="#D0D0D0" StrokeShape="RoundRectangle 8">
+                            <Label Text="{Binding NombreMarca}" FontSize="16" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <Label Text="Modelos disponibles" FontAttributes="Bold" FontSize="20" />
+            <CollectionView ItemsSource="{Binding listadoModelosPorMarca}"
+                            SelectedItem="{Binding ModeloSeleccionado, Mode=TwoWay}"
+                            SelectionMode="Single" HeightRequest="180">
+                <CollectionView.EmptyView>
+                    <Label Text="Selecciona una marca para ver sus modelos" TextColor="Gray" Padding="0,12" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="12,8" Margin="0,2" Stroke="#D0D0D0" StrokeShape="RoundRectangle 8">
+                            <Label Text="{Binding NombreModelo}" FontSize="16" />
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+            <VerticalStackLayout Spacing="10">
+                <VerticalStackLayout.Triggers>
+                    <DataTrigger TargetType="VerticalStackLayout" Binding="{Binding ModeloSeleccionado}" Value="{x:Null}">
+                        <Setter Property="IsVisible" Value="False" />
+                    </DataTrigger>
+                </VerticalStackLayout.Triggers>
+                <Label Text="Detalles del modelo" FontAttributes="Bold" FontSize="20" />
+                <Image Source="{Binding ModeloSeleccionado.FotoSource}"
+                       HeightRequest="150"
+                       Aspect="AspectFit"
+                       SemanticProperties.Description="Imagen del modelo seleccionado" />
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+                    <Label Text="Modelo:" FontAttributes="Bold" />
+                    <Label Grid.Column="1" Text="{Binding ModeloSeleccionado.NombreModelo}" />
+                    <Label Grid.Row="1" Text="Alto:" FontAttributes="Bold" />
+                    <Label Grid.Row="1" Grid.Column="1" Text="{Binding ModeloSeleccionado.Alto, StringFormat='{0} mm'}" />
+                    <Label Grid.Row="2" Text="Ancho:" FontAttributes="Bold" />
+                    <Label Grid.Row="2" Grid.Column="1" Text="{Binding ModeloSeleccionado.Ancho, StringFormat='{0} mm'}" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,45 @@
+﻿@model List<Unidad7RetoSinIA.Models.Reserva>
+
+@{
+    ViewData["Title"] = "Reservas del hotel";
+    var tiposHabitacion = (Dictionary<int, string>)ViewBag.TiposHabitacion;
+}
+
+<h1>Reservas del hotel</h1>
+<p>Fecha actual: @ViewBag.FechaActual</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Cliente</th>
+            <th>Noches</th>
+            <th>Tipo de habitación</th>
+            <th>Estado</th>
+            <th>Detalles</th>
+            <th>Editar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var reserva in Model)
+        {
+            <tr>
+                <td>@reserva.Id</td>
+                <td>@reserva.NombreCliente</td>
+                <td>@reserva.NumeroNoches</td>
+                <td>@tiposHabitacion[reserva.TipoHabitacionId]</td>
+                <td>@reserva.Estado</td>
+                <td>
+                    <a asp-controller="Home" asp-action="DetallesReserva" asp-route-id="@reserva.Id">
+                        Detalles
+                    </a>
+                </td>
+                <td>
+                    <a asp-controller="Home" asp-action="EditarReserva" asp-route-id="@reserva.Id">
+                        Editar
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

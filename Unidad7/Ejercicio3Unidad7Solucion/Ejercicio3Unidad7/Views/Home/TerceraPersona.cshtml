@@ -1,0 +1,31 @@
+@model Ejercicio3Unidad7.Models.Entities.clsPersona
+
+@{
+    ViewData["Title"] = "Datos de la tercera persona";
+}
+
+<h1>Datos de la tercera persona</h1>
+
+<table class="table">
+    <tbody>
+        <tr>
+            <th scope="row">Nombre</th>
+            <td>@Model.Nombre</td>
+        </tr>
+        <tr>
+            <th scope="row">Apellidos</th>
+            <td>@Model.Apellidos</td>
+        </tr>
+        <tr>
+            <th scope="row">Edad</th>
+            <td>@Model.Edad</td>
+        </tr>
+    </tbody>
+</table>
+
+<p>
+    <a asp-controller="Home" asp-action="ListadoPersonas">Volver al listado de personas</a>
+</p>
+<p>
+    <a asp-controller="Home" asp-action="Index">Volver a Index</a>
+</p>

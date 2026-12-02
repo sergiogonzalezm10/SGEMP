@@ -1,0 +1,17 @@
+﻿@{
+    ViewData["Title"] = "Hora actual";
+    var horaActual = DateTime.Now;
+}
+
+<div class="text-center">
+    <h1>Hola, son las @horaActual.ToString("hh:mm")</h1>
+
+    @if (horaActual.Hour >= 12)
+    {
+        <p>Hemos pasado de las 12 del mediodía.</p>
+    }
+    else
+    {
+        <p>Aún no hemos pasado de las 12 del mediodía.</p>
+    }
+</div>

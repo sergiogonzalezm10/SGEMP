@@ -1,0 +1,80 @@
+@model UI.Models.MisionesUI
+
+@{
+    ViewData["Title"] = "Misiones del Mandaloriano";
+}
+
+<div class="mission-hero">
+    <div class="hero-content">
+        <span class="eyebrow">EL GREMIO · REGISTRO DE CAZARRECOMPENSAS</span>
+        <h1>Este es el <span>camino</span></h1>
+        <p>Consulta tus encargos, Mando. Elige una misión y prepárate para cumplirla.</p>
+    </div>
+    <div class="hero-helmet" aria-hidden="true"><span></span></div>
+</div>
+
+@if (!Model.PuedeVerMisiones)
+{
+    <section class="rest-card" role="alert">
+        <div class="rest-icon" aria-hidden="true">☾</div>
+        <div>
+            <span class="eyebrow">TRANSMISIÓN INTERRUMPIDA</span>
+            <h2>Hasta el amanecer, Mando</h2>
+            <p>@Model.MensajeDescanso</p>
+        </div>
+    </section>
+}
+else
+{
+    <div class="mission-grid">
+        <section class="mission-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="eyebrow">ENCARGO DISPONIBLE</span>
+                    <h2>Elige tu misión</h2>
+                </div>
+                <span class="mission-count">@Model.Misiones.Count encargos</span>
+            </div>
+
+            <form asp-controller="Misiones" asp-action="Index" method="post">
+                <div class="field-group">
+                    <label asp-for="MisionSeleccionadaId">Objetivo registrado</label>
+                    <select asp-for="MisionSeleccionadaId" class="form-select">
+                        <option value="">Selecciona un encargo</option>
+                        @foreach (var mision in Model.Misiones)
+                        {
+                            <option value="@mision.Id">@mision.Titulo</option>
+                        }
+                    </select>
+                </div>
+                <button type="submit" class="mission-button">
+                    <span>Ver instrucciones</span>
+                    <span aria-hidden="true">→</span>
+                </button>
+            </form>
+        </section>
+
+        @if (Model.Detalle is not null)
+        {
+            <section class="detail-panel">
+                <span class="eyebrow">ARCHIVO DEL GREMIO</span>
+                <h2>@Model.Detalle.Titulo</h2>
+                <div class="detail-line"></div>
+                <p>@Model.Detalle.Descripcion</p>
+                <div class="reward-box">
+                    <span>RECOMPENSA</span>
+                    <strong>@Model.Detalle.Recompensa</strong>
+                </div>
+            </section>
+        }
+        else
+        {
+            <section class="empty-panel">
+                <div class="empty-icon" aria-hidden="true">✦</div>
+                <h2>El gremio está esperando</h2>
+                <p>Selecciona un encargo para recibir sus instrucciones.</p>
+            </section>
+        }
+    </div>
+}
+

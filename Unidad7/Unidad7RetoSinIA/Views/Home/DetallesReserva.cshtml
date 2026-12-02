@@ -1,0 +1,25 @@
+@model Unidad7RetoSinIA.Models.Reserva
+
+@{
+    ViewData["Title"] = "Detalles de la reserva";
+}
+
+<h1>Detalles de la reserva</h1>
+
+<div>
+    <strong>Código de reserva:</strong> @Model.Id
+</div>
+<div>
+    <strong>Cliente:</strong> @Model.NombreCliente
+</div>
+<div>
+    <strong>Número de noches:</strong> @Model.NumeroNoches
+</div>
+<div>
+    <strong>Tipo de habitación:</strong> @ViewBag.NombreTipoHabitacion
+</div>
+<div>
+    <strong>Estado:</strong> @Model.Estado
+</div>
+
+<a class="btn btn-secondary mt-3" asp-controller="Home" asp-action="Index">Volver al listado</a>

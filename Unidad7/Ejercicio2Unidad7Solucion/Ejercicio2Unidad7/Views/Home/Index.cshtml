@@ -1,0 +1,10 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4" style="font-weight: bold;">Bienvenido</h1>
+    <p style="font-style: italic;">Hoy es @ViewBag.Fecha.</p>
+    <h2>Listado de personas</h2>
+    <p><a asp-controller="Home" asp-action="listadoPersonas">Ver listado de personas</a></p>
+</div>

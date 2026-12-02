@@ -1,0 +1,47 @@
+﻿@model UI.Models.MisionesViewModel
+
+@{
+    ViewData["Title"] = "Misiones de La Nueva República";
+}
+
+<div class="container mt-4">
+    <h2>Misiones de La Nueva República</h2>
+    <hr />
+
+    @if (Model.EsDescanso)
+    {
+        <div class="alert alert-warning" role="alert">
+            @Model.MensajeDescanso
+        </div>
+    }
+    else
+    {
+        <form asp-controller="Misiones" asp-action="Index" method="post" class="mb-4">
+            <div class="mb-3">
+                <label asp-for="MisionSeleccionadaId" class="form-label">Selecciona una misión:</label>
+                <select asp-for="MisionSeleccionadaId"
+                        asp-items="@(new SelectList(Model.ListadoMisiones, "Id", "Titulo"))"
+                        class="form-select">
+                    <option value="">-- Elige una misión --</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Ver detalles</button>
+        </form>
+
+        @if (Model.MisionSeleccionada != null)
+        {
+            <div class="card">
+                <div class="card-header bg-dark text-white">
+                    <h4>@Model.MisionSeleccionada.Titulo</h4>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@Model.MisionSeleccionada.Descripcion</p>
+                    <p class="card-text">
+                        <strong>Recompensa:</strong> @Model.MisionSeleccionada.Recompensa créditos
+                    </p>
+                </div>
+            </div>
+        }
+    }
+</div>

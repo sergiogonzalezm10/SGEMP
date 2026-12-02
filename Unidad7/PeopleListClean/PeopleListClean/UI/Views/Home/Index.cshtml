@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Domain.Entities.Persona>
+
+@{
+    ViewData["Title"] = "Listado de Personas";
+}
+
+<h1>Listado de Personas</h1>
+
+@if (Model == null || !Model.Any())
+{
+    <p>El listado está vacío</p>
+}<
+else
+{
+    <div style="max-height: 400px; overflow-y: auto; border: 1px solid #dee2e6;">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Fecha de Nacimiento</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var persona in Model)
+                {
+                    <tr>
+                        <td>@persona.Id</td>
+                        <td>@persona.Nombre</td>
+                        <td>@persona.Apellidos</td>
+                        <td>@persona.FechaNacimiento.ToShortDateString()</td>
+                        <td>@persona.Direccion</td>
+                        <td>@persona.Telefono</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

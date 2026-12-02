@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+    var hora = DateTime.Now;
+
+    String[] arrayDias = { "Lunes", "Martes", "Miércoles", "Jueves", "Viernes" };
+
+    string[,] arrayHorario = {
+        { "PSEP", "PSEP", "ACDAT", "Recreo", "ACDAT", "SGEMP", "SGEMP" },
+        { "DEINT", "DEINT", "PMDMO", "Recreo", "PMDMO", "PMDMO", "IPE2" },
+        { "SGEMP", "SGEMP", "IPE2", "Recreo", "IPE2", "DEINT", "DEINT" },
+        { "ACDAT", "ACDAT", "INGLÉS", "Recreo", "INGLÉS", "UNITY", "UNITY" },
+        { "PROY", "PROY", "PSEP", "Recreo", "UNITY", "DEINT", "DEINT" }
+        };
+
+}
+
+<div class="text-center">
+    <h1 class="display-4">Mi horario de clase</h1>
+    <p>Hola, hoy es @hora.ToString("dd-MM-yyyy") a las @hora.ToString("HH:mm")</p>
+    <p>
+        @if (hora.Hour > 6 && hora.Hour < 14)
+        {
+            @: Estamos en la mañana.
+        }
+        else if (hora.Hour > 14 && hora.Hour < 20)
+        {
+            @: Estamos por la tarde.
+
+        } else if (hora.Hour > 20 && hora.Hour < 6)
+        {
+            @: Estamos por la noche.
+        }
+    </p>
+</div>
+
+<div>
+    <table border="1">
+        <thead>
+            <tr>
+                @foreach (var dia in arrayDias)
+                {
+                    <th>@dia</th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @for(var i = 0; i<7; i++)
+            {
+                <tr>
+                    @for(var j = 0; j < 5; j++)
+                    {
+                        <td>@arrayHorario[j, i]</td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

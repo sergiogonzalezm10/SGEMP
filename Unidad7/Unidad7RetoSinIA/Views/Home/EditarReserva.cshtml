@@ -1,0 +1,46 @@
+@model Unidad7RetoSinIA.Models.Reserva
+
+@{
+    ViewData["Title"] = "Editar reserva";
+    var tiposHabitacion = (Dictionary<int, string>)ViewBag.TiposHabitacion;
+}
+
+<h1>Editar reserva</h1>
+
+<form asp-controller="Home" asp-action="EditarReserva" method="get">
+    <div class="mb-3">
+        <label for="Id" class="form-label">Código de reserva</label>
+        <input id="Id" name="id" class="form-control" value="@Model.Id" readonly />
+    </div>
+    <div class="mb-3">
+        <label for="NombreCliente" class="form-label">Nombre y apellidos</label>
+        <input id="NombreCliente" name="NombreCliente" class="form-control" value="@Model.NombreCliente" />
+    </div>
+    <div class="mb-3">
+        <label for="NumeroNoches" class="form-label">Número de noches</label>
+        <input id="NumeroNoches" name="NumeroNoches" type="text" class="form-control" value="@Model.NumeroNoches" />
+    </div>
+    <div class="mb-3">
+        <label for="TipoHabitacionId" class="form-label">Tipo de habitación</label>
+        <select id="TipoHabitacionId" name="TipoHabitacionId" class="form-select">
+            @foreach (var tipo in tiposHabitacion)
+            {
+                if (tipo.Key == Model.TipoHabitacionId)
+                {
+                    <option value="@tipo.Key" selected>@tipo.Value</option>
+                }
+                else
+                {
+                    <option value="@tipo.Key">@tipo.Value</option>
+                }
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label for="Estado" class="form-label">Estado</label>
+        <input id="Estado" name="Estado" class="form-control" value="@Model.Estado" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a class="btn btn-secondary" asp-controller="Home" asp-action="Index">Volver al listado</a>
+</form>

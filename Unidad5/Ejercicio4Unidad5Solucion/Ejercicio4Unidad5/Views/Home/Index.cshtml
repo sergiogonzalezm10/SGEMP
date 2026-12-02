@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Tabla de multiplicar";
+}
+
+<section class="multiplication-page" aria-labelledby="multiplication-title">
+    <h1 id="multiplication-title">Tabla de multiplicar</h1>
+
+    <div class="multiplication-table-wrapper">
+        <table class="multiplication-table">
+            <caption>Multiplicaciones del 1 al 12 por los números del 1 al 10</caption>
+            <tbody>
+                @for (var row = 1; row <= 12; row++)
+                {
+                    <tr>
+                        @for (var column = 1; column <= 10; column++)
+                        {
+                            <td>@row * @column = @(row * column)</td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,18 @@
+﻿@model Ejercicio1Unidad7.Models.Entities.clsPersona
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4">@ViewData["Saludo"]</h1>
+    <p>Hoy es @ViewBag.Fecha.</p>
+
+    <h2>Datos de la persona</h2>
+    <dl>
+        <dt>Nombre</dt>
+        <dd>@Model.Nombre @Model.Apellidos</dd>
+        <dt>Edad</dt>
+        <dd>@Model.Edad años</dd>
+    </dl>
+</div>

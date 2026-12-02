@@ -1,0 +1,49 @@
+@model Ejercicio4Unidad7.Models.ViewModels.EditarPersonaViewModel
+
+@{
+    ViewData["Title"] = "Editar Persona";
+}
+
+<h1>Editar Persona</h1>
+
+<form method="post">
+    <p>
+        <label for="Nombre">Nombre:</label><br />
+        @Html.TextBoxFor(model => model.Persona.Nombre)
+    </p>
+
+    <p>
+        <label for="Apellidos">Apellidos:</label><br />
+        @Html.TextBoxFor(model => model.Persona.Apellidos)
+    </p>
+
+    <p>
+        <label for="Edad">Edad:</label><br />
+        @Html.TextBoxFor(model => model.Persona.Edad)
+    </p>
+
+    <p>
+        <label for="IdDepartamento">Departamento:</label><br />
+        <select id="Persona_IdDepartamento" name="Persona.IdDepartamento">
+            @foreach (var depto in Model.Departamentos)
+            {
+                if (depto.IdDepartamento == Model.Persona.IdDepartamento)
+                {
+                    <option value="@depto.IdDepartamento" selected="selected">@depto.NombreDepartamento</option>
+                }
+                else
+                {
+                    <option value="@depto.IdDepartamento">@depto.NombreDepartamento</option>
+                }
+            }
+        </select>
+    </p>
+
+    <p>
+        <input type="submit" value="Guardar" />
+    </p>
+</form>
+
+<p>
+    <a asp-controller="Home" asp-action="Index">Volver a Index</a>
+</p>
